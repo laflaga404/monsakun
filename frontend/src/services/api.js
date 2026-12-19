@@ -5,7 +5,7 @@ async function request(path, options = {}) {
 
   let res;
   try {
-    res = await fetch(`${BASE_URL}${path}`, {
+res = await fetch(`${API_BASE_URL}${path}`, {
       ...options,
       headers: {
         "Content-Type": "application/json",
