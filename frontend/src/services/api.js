@@ -1,18 +1,27 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const rawBaseUrl = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+)
+  .trim()
+  .replace(/\/+$/, "");
+
+const API_BASE_URL = rawBaseUrl.endsWith("/api")
+  ? rawBaseUrl
+  : `${rawBaseUrl}/api`;
 
 async function request(path, options = {}) {
   const token = localStorage.getItem("token");
 
   let res;
   try {
-      res = await fetch(`${API_BASE_URL}${path}`, {
+    res = await fetch(`${API_BASE_URL}${path}`, {
       ...options,
       headers: {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
-  } catch {
+  } catch (err) {
+    console.error("API request error:", `${API_BASE_URL}${path}`, err);
     throw new Error(
       "Tidak bisa terhubung ke server. Pastikan backend sudah berjalan.",
     );
