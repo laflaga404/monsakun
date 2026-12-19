@@ -1,6 +1,8 @@
-const rawBaseUrl = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-)
+const defaultApiUrl = import.meta.env.DEV
+  ? "http://localhost:5000/api"
+  : "/api";
+
+const rawBaseUrl = (import.meta.env.VITE_API_URL || defaultApiUrl)
   .trim()
   .replace(/\/+$/, "");
 
@@ -22,9 +24,7 @@ async function request(path, options = {}) {
     });
   } catch (err) {
     console.error("API request error:", `${API_BASE_URL}${path}`, err);
-    throw new Error(
-      "Tidak bisa terhubung ke server. Pastikan backend sudah berjalan.",
-    );
+    throw new Error(`GAGAL [${API_BASE_URL}${path}]: ${err.message}`);
   }
 
   let json;
