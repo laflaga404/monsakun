@@ -20,7 +20,7 @@ function Dashboard() {
         <Navbar />
         <div className="container">
           <p className="error">{error}</p>
-          <Link to="/">Kembali ke halaman login</Link>
+          <Link to="/login">Kembali ke halaman login</Link>
         </div>
       </>
     );

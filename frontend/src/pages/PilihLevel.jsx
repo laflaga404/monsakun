@@ -12,23 +12,30 @@ function PilihLevel() {
   return (
     <>
       <Navbar />
-      <div className="container">
-        <h1>Kelas {grade}: Pilih Level</h1>
-        {daftarLevel.length === 0 && <p>Kelas tidak ditemukan.</p>}
-        <div className="grid">
+      <div className="container page-center">
+        <div className="center">
+          <h1>Kelas {grade}: Pilih Level</h1>
+          <p className="muted">Selesaikan level satu per satu, ya!</p>
+        </div>
+        {daftarLevel.length === 0 && <p className="center">Kelas tidak ditemukan.</p>}
+
+        <div className="photo-grid">
           {daftarLevel.map((lv, i) => (
             <button
               key={lv.number}
-              className={`tile ${warna[i % 3]}`}
+              className={`photo-card level-card ${warna[i % 3]}`}
               onClick={() => navigate(`/main/${grade}/${lv.number}`)}
             >
-              <div className="emoji">⭐</div>
-              <h2>Level {lv.number}</h2>
-              <p>{lv.title}</p>
+              <div className="photo-text">
+                <div className="level-badge">Level {lv.number}</div>
+                <h2>{lv.title}</h2>
+              </div>
+              <div className="level-number">{lv.number}</div>
             </button>
           ))}
         </div>
-        <p>
+
+        <p className="center">
           <Link to="/kelas">← Kembali pilih kelas</Link>
         </p>
       </div>

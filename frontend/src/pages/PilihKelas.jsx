@@ -1,9 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { grades } from '../data/curriculum';
+import siswa1 from '../assets/siswa/siswa1.png';
+import siswa2 from '../assets/siswa/siswa2.png';
+import siswa3 from '../assets/siswa/siswa3.png';
 
 const warna = ['orange', 'green', 'blue'];
-const emoji = ['🍎', '🚀', '🌟'];
+const foto = [siswa1, siswa2, siswa3];
+const slogan = ['Mulai petualangan berhitungmu', 'Imajinasi adalah kekuatan', 'Raih sayapmu sendiri'];
 
 function PilihKelas() {
   const navigate = useNavigate();
@@ -11,21 +15,26 @@ function PilihKelas() {
   return (
     <>
       <Navbar />
-      <div className="container">
-        <h1>
-          Smart and clever kids, <span style={{ color: 'var(--orange)' }}>ready to fly high!</span>
-        </h1>
-        <p className="muted">Pilih kelasmu untuk mulai belajar menyusun soal cerita.</p>
-        <div className="grid">
+      <div className="container page-center">
+        <div className="center">
+          <h1>
+            Smart and clever kids, <span style={{ color: 'var(--orange)' }}>ready to fly high!</span>
+          </h1>
+          <p className="muted">Pilih kelasmu untuk mulai belajar menyusun soal cerita.</p>
+        </div>
+
+        <div className="photo-grid">
           {grades.map((g, i) => (
             <button
               key={g.id}
-              className={`tile ${warna[i]}`}
+              className={`photo-card ${warna[i]}`}
               onClick={() => navigate(`/kelas/${g.number}/level`)}
             >
-              <div className="emoji">{emoji[i]}</div>
-              <h2>{g.name}</h2>
-              <p>Matematika</p>
+              <div className="photo-text">
+                <h2>{g.name}</h2>
+                <p>{slogan[i]}</p>
+              </div>
+              <img src={foto[i]} alt={g.name} className="photo-img" />
             </button>
           ))}
         </div>

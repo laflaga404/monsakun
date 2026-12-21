@@ -34,7 +34,7 @@ function Register() {
   return (
     <div className="container">
       <div className="center">
-        <div className="logo" style={{ fontSize: '2.2rem' }}>
+        <div className="logo logo-center" style={{ fontSize: '2.2rem' }}>
           Monsakun<span>.</span>
         </div>
       </div>
@@ -66,7 +66,7 @@ function Register() {
           {loading ? 'Memproses...' : 'Daftar'}
         </button>
         <p className="center">
-          Sudah punya akun? <Link to="/">Masuk</Link>
+          Sudah punya akun? <Link to="/login">Masuk</Link>
         </p>
       </form>
     </div>

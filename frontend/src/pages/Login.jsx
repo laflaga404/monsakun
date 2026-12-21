@@ -27,7 +27,7 @@ function Login() {
   return (
     <div className="container">
       <div className="center">
-        <div className="logo" style={{ fontSize: '2.2rem' }}>
+        <div className="logo logo-center" style={{ fontSize: '2.2rem' }}>
           Monsakun<span>.</span>
         </div>
         <p className="muted">Belajar menyusun soal cerita dengan seru</p>

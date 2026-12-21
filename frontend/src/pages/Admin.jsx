@@ -56,7 +56,7 @@ function Admin() {
         <Navbar />
         <div className="container">
           <p className="error">Halaman ini hanya untuk admin. Silakan login sebagai admin.</p>
-          <Link to="/">Ke halaman login</Link>
+          <Link to="/login">Ke halaman login</Link>
         </div>
       </>
     );
@@ -288,7 +288,7 @@ function Admin() {
             <h3>Kartu kalimat</h3>
             {cards.map((c, i) => (
               <div className="row" key={i}>
-                <b>{i + 1}.</b>
+                <b className="row-num">{i + 1}.</b>
                 <input
                   type="text"
                   placeholder="Isi kalimat"
@@ -296,7 +296,7 @@ function Admin() {
                   onChange={(e) => changeCard(i, { card_text: e.target.value })}
                   required
                 />
-                <label>
+                <label className="check-label">
                   <input
                     type="checkbox"
                     checked={c.is_distractor}
