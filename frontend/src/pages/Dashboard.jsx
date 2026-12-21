@@ -68,7 +68,7 @@ function Dashboard() {
             <p key={i}>
               {l.is_completed ? '✅' : '🔸'}{' '}
               Kelas {l.grade_number} · Level {l.level_number}
-              {l.title ? `: ${l.title}` : ''} —{' '}
+              {l.level_title ? `: ${l.level_title}` : ''} —{' '}
               {l.completed_questions}/{l.total_questions} soal
             </p>
           ))}

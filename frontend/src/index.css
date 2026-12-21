@@ -69,7 +69,7 @@ a { color: var(--orange); font-weight: 700; text-decoration: none; }
 }
 .field { margin-bottom: 16px; }
 .field label { display: block; font-weight: 700; margin-bottom: 6px; }
-.field input, .field select {
+.field input, .field select, .field textarea {
   width: 100%; padding: 12px 14px; font-size: 1rem; font-family: inherit;
   border: 1.5px solid #d8d2c2; border-radius: 12px; background: var(--cream);
 }
@@ -112,3 +112,12 @@ a { color: var(--orange); font-weight: 700; text-decoration: none; }
 .feedback.ok { background: #d9f3e4; border: 2px solid var(--green); }
 .feedback.no { background: #fde2dc; border: 2px solid #c0392b; }
 .actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.row input[type="text"] { flex: 1; }
+.admin-item {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid #eee8d8;
+}
+.btn-small { padding: 8px 14px; font-size: 0.9rem; }
+.btn-red { background: #c0392b; box-shadow: none; }
