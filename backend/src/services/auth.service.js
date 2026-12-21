@@ -14,7 +14,7 @@ const generateToken = (user) => {
   });
 };
 
-const registerStudent = async ({ name, email, password, grade_id } = {}) => {
+const registerStudent = async ({ name, email, password, grade_id, role, teacher_code } = {}) => {
   if (
     typeof name !== "string" ||
     typeof email !== "string" ||
@@ -41,13 +41,19 @@ const registerStudent = async ({ name, email, password, grade_id } = {}) => {
     throw createHttpError(400, "Password minimal 6 karakter");
   }
 
+  // Guru jadi admin, jadi wajib punya kode guru yang disimpan di server
+  const isTeacher = role === "teacher";
+  if (isTeacher && (!process.env.TEACHER_CODE || teacher_code !== process.env.TEACHER_CODE)) {
+    throw createHttpError(403, "Kode guru salah atau belum diatur");
+  }
+
   const existingUser = await userRepository.findByEmail(normalizedEmail);
   if (existingUser) {
     throw createHttpError(409, "Email sudah terdaftar");
   }
 
   let validatedGradeId = null;
-  if (grade_id !== undefined && grade_id !== null && grade_id !== "") {
+  if (!isTeacher && grade_id !== undefined && grade_id !== null && grade_id !== "") {
     const parsedGradeId = Number(grade_id);
     if (!Number.isInteger(parsedGradeId) || parsedGradeId <= 0) {
       throw createHttpError(400, "Kelas (grade_id) tidak valid");
@@ -68,7 +74,7 @@ const registerStudent = async ({ name, email, password, grade_id } = {}) => {
       name: normalizedName,
       email: normalizedEmail,
       passwordHash,
-      role: "student",
+      role: isTeacher ? "admin" : "student",
       gradeId: validatedGradeId,
     });
   } catch (error) {
