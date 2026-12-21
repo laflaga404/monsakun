@@ -189,7 +189,17 @@ function Admin() {
     <>
       <Navbar />
       <div className="container">
-        <h1>Panel Admin / Guru</h1>
+        <section className="board">
+          <div>
+            <h1>Halo, {user.name}</h1>
+            <p>Susun soal cerita untuk Kelas {filterGrade}, Level {filterLevel}.</p>
+          </div>
+          <dl className="board-stats">
+            <div><dt>Soal</dt><dd>{questions.length}</dd></div>
+            <div><dt>Tampil</dt><dd>{questions.filter((q) => q.is_published).length}</dd></div>
+            <div><dt>Disembunyikan</dt><dd>{questions.filter((q) => !q.is_published).length}</dd></div>
+          </dl>
+        </section>
 
         {error && <p className="error">{error}</p>}
         {message && <p style={{ color: 'var(--green)', fontWeight: 700 }}>{message}</p>}
@@ -215,23 +225,28 @@ function Admin() {
             </button>
           </div>
 
-          <p className="muted">Jumlah soal: {questions.length}</p>
+          {questions.length === 0 && (
+            <div className="slot-empty">Belum ada soal di sini. Klik “+ Tambah soal” untuk membuat yang pertama.</div>
+          )}
 
           {questions.map((q) => (
-            <div className="admin-item" key={q.id}>
-              <div>
-                <b>#{q.id}</b> {q.instruction}
-                {!q.is_published && <span className="muted"> (disembunyikan)</span>}
+            <article className={q.is_published ? 'q-card' : 'q-card hidden'} key={q.id}>
+              <div className="q-head">
+                <p><b>{q.instruction}</b></p>
+                <span className="q-tag">{q.is_published ? 'Tampil' : 'Disembunyikan'}</span>
               </div>
-              <div className="row" style={{ marginBottom: 0 }}>
-                <button className="btn btn-outline btn-small" onClick={() => startEdit(q)}>
-                  Ubah
-                </button>
-                <button className="btn btn-red btn-small" onClick={() => handleDelete(q.id)}>
-                  Hapus
-                </button>
+              <ul className="q-chips">
+                {q.cards.map((c, i) => (
+                  <li key={c.id} className={c.is_distractor ? 'decoy' : ''}>
+                    {i + 1}. {c.card_text}{c.is_distractor && ' (pengecoh)'}
+                  </li>
+                ))}
+              </ul>
+              <div className="row q-actions">
+                <button className="btn btn-outline btn-small" onClick={() => startEdit(q)}>Ubah</button>
+                <button className="btn btn-red btn-small" onClick={() => handleDelete(q.id)}>Hapus</button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
