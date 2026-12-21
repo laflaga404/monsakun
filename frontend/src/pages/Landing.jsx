@@ -24,8 +24,6 @@ function Landing() {
       </header>
 
       <section className="hero">
-        <span className="deco deco-left">🎈</span>
-        <span className="deco deco-right">🎾</span>
 
         <div className="hero-side hero-left">
           <div className="blob blob-green"></div>
@@ -40,9 +38,9 @@ function Landing() {
             </h1>
 
           <div className="hero-checks">
-            <span>✔ Gratis</span>
-            <span>✔ Untuk kelas 4, 5, dan 6</span>
-            <span>✔ Dengan petunjuk</span>
+            <span>Gratis</span>
+            <span>Untuk kelas 4, 5, dan 6</span>
+            <span>Dengan petunjuk</span>
           </div>
 
           <Link to="/register" className="btn btn-big">Mulai Belajar ↗</Link>

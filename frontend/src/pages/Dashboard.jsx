@@ -41,22 +41,19 @@ function Dashboard() {
     <>
       <Navbar />
       <div className="container">
-        <h1>Halo, {user ? user.name : 'Siswa'}! 👋</h1>
+        <h1>Halo, {user ? user.name : 'Siswa'}!</h1>
         <p className="muted">Ini ringkasan belajarmu.</p>
 
         <div className="grid">
           <div className="tile orange">
-            <div className="emoji">📈</div>
             <h2>{s.completion_percentage}%</h2>
             <p>Progres keseluruhan</p>
           </div>
           <div className="tile green">
-            <div className="emoji">✅</div>
             <h2>{s.completed_questions} / {s.total_questions}</h2>
             <p>Soal dikerjakan</p>
           </div>
           <div className="tile blue">
-            <div className="emoji">🏆</div>
             <h2>{s.completed_levels} / {s.total_levels}</h2>
             <p>Level selesai</p>
           </div>
@@ -66,7 +63,7 @@ function Dashboard() {
           <h3>Progres per level</h3>
           {data.levels.map((l, i) => (
             <p key={i}>
-              {l.is_completed ? '✅' : '🔸'}{' '}
+              {l.is_completed ? '(Selesai) ' : '(Belum selesai) '}
               Kelas {l.grade_number} · Level {l.level_number}
               {l.level_title ? `: ${l.level_title}` : ''} —{' '}
               {l.completed_questions}/{l.total_questions} soal

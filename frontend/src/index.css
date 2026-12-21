@@ -365,50 +365,31 @@ body {
 }
 
 /* ===== Tema ceria: siswa & guru ===== */
-.nav-link[href="/kelas"]::before { content: "🏫 "; }
-.nav-link[href="/dashboard"]::before { content: "⭐ "; }
-.nav-link[href="/riwayat"]::before { content: "📚 "; }
-.nav-link[href="/admin"]::before { content: "✏️ "; }
 .navbar, .landing-nav { background: #fff; border-radius: 0 0 24px 24px; border: var(--line); border-top: 0; padding-inline: 20px; }
 
-/* Siswa: maskot burung hantu yang menyapa */
-.page-center .center::before {
-  content: "🦉"; display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto 12px;
-  font-size: 58px; background: var(--yellow); border: var(--line); border-radius: 50%; box-shadow: 0 6px 0 var(--brown);
-}
 .photo-card:hover, .tile:hover { transform: translateY(-6px) rotate(-1deg); }
-.photo-card::after { content: "✨"; position: absolute; top: 14px; right: 18px; font-size: 2rem; }
 
 .container:not(:has(.board)) .panel { border-radius: 32px; }
 .container:not(:has(.board)) .panel:nth-of-type(odd) { background: #e9fbef; }
 .container:not(:has(.board)) .panel h3 { font-size: 1.35rem; }
-.container:not(:has(.board)) .panel h3::before { content: "🧩 "; }
-.container:not(:has(.board)) .panel + .panel h3::before { content: "📝 "; }
 .sentence { font-size: 1.15rem; min-height: 56px; border-radius: 18px; }
 .cards .sentence:nth-child(4n+1) { border-left-color: #3d6df2; }
 .cards .sentence:nth-child(4n+2) { border-left-color: #12a066; }
 .cards .sentence:nth-child(4n+3) { border-left-color: #e8559a; }
 .cards .sentence:nth-child(4n) { border-left-color: #8a5cf0; }
 .feedback { font-size: 1.15rem; border-radius: 22px; }
-.feedback.ok::before { content: "🎉"; display: block; font-size: 3rem; }
-.feedback.no::before { content: "💪"; display: block; font-size: 3rem; }
 
 /* Guru: papan tulis + catatan tempel */
 body:has(.board) { background-color: #fff6e3; }
 .board { background: linear-gradient(135deg, #1d6a53, #12392f); }
-.board h1::before { content: "👩‍🏫 "; }
 .board-stats { gap: 14px; }
 .board-stats div { min-width: 110px; padding: 12px 14px; border-radius: 6px; color: var(--brown); background: #ffe66d; box-shadow: 0 5px 0 rgba(0,0,0,.3); transform: rotate(-2deg); }
 .board-stats div:nth-child(2) { background: #a8f0c6; transform: rotate(2deg); }
 .board-stats div:nth-child(3) { background: #ffc2d4; }
 .board-stats dd { color: var(--brown); }
-.board-stats dd::before { content: "📋 "; font-size: 1.4rem; }
-.board-stats div:nth-child(2) dd::before { content: "👀 "; }
-.board-stats div:nth-child(3) dd::before { content: "🙈 "; }
 .container:has(.board) .panel { border-top: 12px solid var(--blue); }
 .container:has(.board) form.panel { border-top-color: #e8559a; }
 .container:has(.board) .panel > h3 { font-size: 1.4rem; }
-.container:has(.board) .panel > h3::before { content: "🗂️ "; }
 .q-card { background: #fff; box-shadow: 0 4px 0 rgba(29,42,91,.15); }
 .q-card:nth-of-type(even) { border-left-color: var(--orange); }
 .q-chips li { background: #eaf1ff; }

@@ -48,7 +48,7 @@ function Riwayat() {
     <>
       <Navbar />
       <div className="container">
-        <h1>Riwayat Pengerjaan 📖</h1>
+        <h1>Riwayat Pengerjaan</h1>
         <p className="muted">Daftar soal yang pernah kamu kerjakan (terbaru di atas).</p>
 
         {data.history.length === 0 && (
@@ -66,8 +66,8 @@ function Riwayat() {
             <h3 style={{ marginTop: 8 }}>{h.instruction}</h3>
 
             <p style={{ fontWeight: 700, color: h.is_correct ? 'var(--green)' : '#c0392b' }}>
-              {h.is_correct ? '✅ Benar' : '❌ Belum tepat'} · Skor {h.score}
-              {h.used_hint ? ' · memakai petunjuk 💡' : ''}
+              {h.is_correct ? 'Benar' : 'Belum tepat'} · Skor {h.score}
+              {h.used_hint ? ' · memakai petunjuk' : ''}
             </p>
 
             <p style={{ marginBottom: 4 }}>Susunanmu:</p>
@@ -77,7 +77,7 @@ function Riwayat() {
               ))}
             </ol>
 
-            {h.explanation && <div className="feedback">📖 {h.explanation}</div>}
+            {h.explanation && <div className="feedback">{h.explanation}</div>}
           </div>
         ))}
 

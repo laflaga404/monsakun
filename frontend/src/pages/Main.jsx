@@ -101,7 +101,7 @@ function Main() {
       <>
         <Navbar />
         <div className="container center">
-          <h1>Selesai! 🎉</h1>
+          <h1>Selesai!</h1>
           <p>Skor rata-ratamu: <b>{rata}</b> dari 100</p>
           <div className="actions" style={{ justifyContent: 'center' }}>
             <Link className="btn" to={`/kelas/${grade}/level`}>Pilih level lain</Link>
@@ -208,13 +208,13 @@ function Main() {
           </DropZone>
           </SortableContext>
 
-          {showHint && q.hint && <div className="feedback">💡 {q.hint}</div>}
+          {showHint && q.hint && <div className="feedback">{q.hint}</div>}
 
           {result && (
             <div className={`feedback ${result.is_correct ? 'ok' : 'no'}`}>
-              <div>{result.is_correct ? '✅ Benar!' : '❌ Belum tepat'} (skor {result.score})</div>
+              <div>{result.is_correct ? 'Benar!' : 'Belum tepat'} (skor {result.score})</div>
               <div>{result.feedback_message}</div>
-              {result.explanation && <div style={{ marginTop: 8 }}>📖 {result.explanation}</div>}
+              {result.explanation && <div style={{ marginTop: 8 }}>{result.explanation}</div>}
             </div>
           )}
 
